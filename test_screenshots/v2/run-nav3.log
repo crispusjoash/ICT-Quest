@@ -1,0 +1,40 @@
+2026-10-22T23:55:17.872Z 200 /__shell/index.html
+2026-10-22T23:55:18.304Z 200 /__shell/renderer.js
+2026-10-22T23:55:18.309Z 200 /__ruffle/ruffle.js
+2026-10-22T23:55:18.431Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-22T23:55:18.472Z console[2] Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (ictl://app/__shell/index.html:0)
+2026-10-22T23:55:18.538Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-22T23:55:21.159Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:22)
+2026-10-22T23:55:21.161Z 200 /index.swf
+2026-10-22T23:55:21.280Z 200 /mainMenu.swf
+2026-10-22T23:55:27.629Z 200 /index_IIE.swf
+2026-10-22T23:55:27.658Z 200 /IIE/main.swf
+2026-10-22T23:55:27.714Z click stage(275,528) -> window(294,576)
+2026-10-22T23:55:27.837Z 200 /IIE/xml/en/courseStructureModel.xml
+2026-10-22T23:55:27.992Z 200 /IIE/xml/en/main.xml
+2026-10-22T23:55:28.028Z 200 /IIE/xml/en/menu.xml
+2026-10-22T23:55:28.066Z 200 /IIE/xml/en/help.xml
+2026-10-22T23:55:28.084Z 200 /IIE/xml/en/glossary.xml
+2026-10-22T23:55:28.151Z 200 /IIE/Assets/assets.swf
+2026-10-22T23:55:28.511Z 200 /IIE/Assets/show.swf
+2026-10-22T23:55:28.750Z 200 /IIE/Assets/bulletLeftBox.swf
+2026-10-22T23:55:28.869Z 200 /IIE/Assets/mcq.swf
+2026-10-22T23:55:29.073Z 200 /IIE/Assets/hint.swf
+2026-10-22T23:55:29.265Z 200 /IIE/Assets/submitButton.swf
+2026-10-22T23:55:29.318Z 200 /IIE/Assets/bird.swf
+2026-10-22T23:55:29.368Z 200 /IIE/help.swf
+2026-10-22T23:55:29.534Z 200 /IIE/preferences.swf
+2026-10-22T23:55:29.739Z 200 /IIE/glossary.swf
+2026-10-22T23:55:29.967Z 200 /IIE/menu.swf
+2026-10-22T23:55:38.938Z click stage(595,211) -> window(636,237)
+2026-10-22T23:55:48.149Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\nav3_a_lesson_enter.png
+2026-10-22T23:55:54.312Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\nav3_b_lesson_6s.png
+2026-10-22T23:55:54.314Z stage {"w":1014,"h":653,"swf":8}
+2026-10-22T23:55:54.315Z STEPS DONE

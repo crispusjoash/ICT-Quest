@@ -1,0 +1,1 @@
+[{"wait": 9000}, {"click": [275, 528]}, {"wait": 10000}, {"click": [595, 211]}, {"wait": 9000}, {"click": [440, 566]}, {"wait": 15000}, {"click": [585, 556]}, {"wait": 4000}, {"shot": "H1_after_begin"}, {"wait": 4000}, {"shot": "H2_game"}]

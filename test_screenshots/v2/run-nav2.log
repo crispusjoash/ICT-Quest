@@ -1,0 +1,39 @@
+2026-10-22T23:54:35.215Z 200 /__shell/index.html
+2026-10-22T23:54:36.061Z 200 /__shell/renderer.js
+2026-10-22T23:54:36.064Z 200 /__ruffle/ruffle.js
+2026-10-22T23:54:36.177Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-22T23:54:36.213Z console[2] Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (ictl://app/__shell/index.html:0)
+2026-10-22T23:54:36.303Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-22T23:54:40.340Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:22)
+2026-10-22T23:54:40.342Z 200 /index.swf
+2026-10-22T23:54:40.551Z 200 /mainMenu.swf
+2026-10-22T23:54:45.489Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\nav2_a_menu.png
+2026-10-22T23:54:45.665Z 200 /index_IIE.swf
+2026-10-22T23:54:45.719Z 200 /IIE/main.swf
+2026-10-22T23:54:45.728Z click stage(275,528) -> window(294,576)
+2026-10-22T23:54:45.912Z 200 /IIE/xml/en/courseStructureModel.xml
+2026-10-22T23:54:46.079Z 200 /IIE/xml/en/main.xml
+2026-10-22T23:54:46.109Z 200 /IIE/xml/en/menu.xml
+2026-10-22T23:54:46.173Z 200 /IIE/xml/en/help.xml
+2026-10-22T23:54:46.199Z 200 /IIE/xml/en/glossary.xml
+2026-10-22T23:54:46.261Z 200 /IIE/Assets/assets.swf
+2026-10-22T23:54:46.815Z 200 /IIE/Assets/show.swf
+2026-10-22T23:54:47.120Z 200 /IIE/Assets/bulletLeftBox.swf
+2026-10-22T23:54:47.256Z 200 /IIE/Assets/mcq.swf
+2026-10-22T23:54:47.525Z 200 /IIE/Assets/hint.swf
+2026-10-22T23:54:47.855Z 200 /IIE/Assets/submitButton.swf
+2026-10-22T23:54:47.904Z 200 /IIE/Assets/bird.swf
+2026-10-22T23:54:47.937Z 200 /IIE/help.swf
+2026-10-22T23:54:48.165Z 200 /IIE/preferences.swf
+2026-10-22T23:54:48.383Z 200 /IIE/glossary.swf
+2026-10-22T23:54:48.666Z 200 /IIE/menu.swf
+2026-10-22T23:54:56.935Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\nav2_b_mindmap.png
+2026-10-22T23:54:56.939Z stage {"w":1014,"h":653,"swf":8}
+2026-10-22T23:54:56.941Z STEPS DONE

@@ -1,0 +1,19 @@
+2026-10-23T00:19:07.775Z 200 /__shell/index.html
+2026-10-23T00:19:08.233Z 200 /__ruffle/ruffle.js
+2026-10-23T00:19:08.239Z 200 /__shell/renderer.js
+2026-10-23T00:19:08.380Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-23T00:19:08.421Z console[2] Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (ictl://app/__shell/index.html:0)
+2026-10-23T00:19:08.506Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-23T00:19:11.000Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:23)
+2026-10-23T00:19:11.003Z 200 /index.swf
+2026-10-23T00:19:11.125Z 200 /mainMenu.swf
+2026-10-23T00:19:17.655Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\boot_1.png
+2026-10-23T00:19:17.659Z stage {"w":1014,"h":653,"swf":8}
+2026-10-23T00:19:17.660Z STEPS DONE

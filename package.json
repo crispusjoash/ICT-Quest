@@ -1,0 +1,14 @@
+{
+  "name": "ict-learning",
+  "productName": "ICT Learning",
+  "version": "0.2.0",
+  "description": "Offline Windows player for the re-coloured ICT Learning course set (Ruffle in Electron)",
+  "main": "src/main.js",
+  "scripts": {
+    "build:brand": "powershell -NoProfile -File scripts/build-brand.ps1",
+    "start": "electron .",
+    "package": "node scripts/package-portable.js"
+  },
+  "dependencies": { "@ruffle-rs/ruffle": "^0.7.1" },
+  "devDependencies": { "electron": "^45.0.0" }
+}

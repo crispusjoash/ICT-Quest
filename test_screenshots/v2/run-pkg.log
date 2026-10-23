@@ -1,0 +1,32 @@
+2026-10-23T00:24:17.324Z 200 /__shell/index.html
+2026-10-23T00:24:18.522Z 200 /__shell/renderer.js
+2026-10-23T00:24:20.132Z 200 /__ruffle/ruffle.js
+2026-10-23T00:24:20.480Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-23T00:24:20.624Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-23T00:24:23.419Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:23)
+2026-10-23T00:24:23.426Z 200 /index.swf
+2026-10-23T00:24:23.627Z 200 /mainMenu.swf
+2026-10-23T00:24:29.774Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\pkg_menu.png
+2026-10-23T00:24:29.914Z 200 /index_IIE.swf
+2026-10-23T00:24:29.992Z click stage(285,528) -> window(328,562)
+2026-10-23T00:24:29.994Z 200 /IIE/main.swf
+2026-10-23T00:24:30.251Z 200 /IIE/xml/en/courseStructureModel.xml
+2026-10-23T00:24:30.399Z 200 /IIE/xml/en/main.xml
+2026-10-23T00:24:30.450Z 200 /IIE/xml/en/menu.xml
+2026-10-23T00:24:30.483Z 200 /IIE/xml/en/help.xml
+2026-10-23T00:24:30.544Z 200 /IIE/xml/en/glossary.xml
+2026-10-23T00:24:30.668Z 200 /IIE/Assets/assets.swf
+2026-10-23T00:24:31.120Z 200 /IIE/Assets/show.swf
+2026-10-23T00:24:31.394Z 200 /IIE/Assets/bulletLeftBox.swf
+2026-10-23T00:24:31.565Z 200 /IIE/Assets/mcq.swf
+2026-10-23T00:24:31.790Z 200 /IIE/Assets/hint.swf
+2026-10-23T00:24:32.061Z 200 /IIE/Assets/submitButton.swf
+2026-10-23T00:24:32.154Z 200 /IIE/Assets/bird.swf
+2026-10-23T00:24:32.264Z 200 /IIE/help.swf
+2026-10-23T00:24:32.582Z 200 /IIE/preferences.swf
+2026-10-23T00:24:32.837Z 200 /IIE/glossary.swf
+2026-10-23T00:24:33.162Z 200 /IIE/menu.swf
+2026-10-23T00:24:44.229Z click stage(595,211) -> window(638,245)
+2026-10-23T00:24:54.386Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\pkg_mindmap.png
+2026-10-23T00:24:54.392Z stage {"w":1014,"h":653,"swf":8}
+2026-10-23T00:24:54.394Z STEPS DONE

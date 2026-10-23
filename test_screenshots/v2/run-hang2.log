@@ -1,0 +1,56 @@
+2026-10-23T00:11:56.770Z 200 /__shell/index.html
+2026-10-23T00:11:57.186Z 200 /__shell/renderer.js
+2026-10-23T00:11:57.190Z 200 /__ruffle/ruffle.js
+2026-10-23T00:11:57.315Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-23T00:11:57.350Z console[2] Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (ictl://app/__shell/index.html:0)
+2026-10-23T00:11:57.424Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-23T00:11:59.930Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:23)
+2026-10-23T00:11:59.932Z 200 /index.swf
+2026-10-23T00:12:00.052Z 200 /mainMenu.swf
+2026-10-23T00:12:06.532Z 200 /index_IIE.swf
+2026-10-23T00:12:06.547Z 200 /IIE/main.swf
+2026-10-23T00:12:06.615Z click stage(275,528) -> window(310,562)
+2026-10-23T00:12:06.723Z 200 /IIE/xml/en/courseStructureModel.xml
+2026-10-23T00:12:06.878Z 200 /IIE/xml/en/main.xml
+2026-10-23T00:12:06.909Z 200 /IIE/xml/en/menu.xml
+2026-10-23T00:12:06.937Z 200 /IIE/xml/en/help.xml
+2026-10-23T00:12:06.954Z 200 /IIE/xml/en/glossary.xml
+2026-10-23T00:12:07.037Z 200 /IIE/Assets/assets.swf
+2026-10-23T00:12:07.446Z 200 /IIE/Assets/show.swf
+2026-10-23T00:12:07.684Z 200 /IIE/Assets/bulletLeftBox.swf
+2026-10-23T00:12:07.832Z 200 /IIE/Assets/mcq.swf
+2026-10-23T00:12:08.025Z 200 /IIE/Assets/hint.swf
+2026-10-23T00:12:08.246Z 200 /IIE/Assets/submitButton.swf
+2026-10-23T00:12:08.297Z 200 /IIE/Assets/bird.swf
+2026-10-23T00:12:08.348Z 200 /IIE/help.swf
+2026-10-23T00:12:08.504Z 200 /IIE/preferences.swf
+2026-10-23T00:12:08.704Z 200 /IIE/glossary.swf
+2026-10-23T00:12:08.965Z 200 /IIE/menu.swf
+2026-10-23T00:12:16.841Z click stage(595,211) -> window(630,245)
+2026-10-23T00:12:26.087Z click stage(440,566) -> window(475,600)
+2026-10-23T00:12:26.125Z 200 /IIE/xml/en/module1/section17/m1s17.xml
+2026-10-23T00:12:26.172Z 200 /IIE/module1/section17/m1s17.swf
+2026-10-23T00:12:41.325Z click stage(585,556) -> window(620,590)
+2026-10-23T00:12:49.498Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\G0_start.png
+2026-10-23T00:12:49.736Z click stage(30,548) -> window(65,582)
+2026-10-23T00:12:53.374Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\G1_wrong_B.png
+2026-10-23T00:12:53.609Z click stage(78,548) -> window(113,582)
+2026-10-23T00:12:57.252Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\G2_C.png
+2026-10-23T00:12:57.482Z click stage(267,548) -> window(302,582)
+2026-10-23T00:13:01.125Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\G2_H.png
+2026-10-23T00:13:01.359Z click stage(744,548) -> window(779,582)
+2026-10-23T00:13:05.011Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\G2_T.png
+2026-10-23T00:13:05.244Z click stage(650,548) -> window(685,582)
+2026-10-23T00:13:08.879Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\G2_R.png
+2026-10-23T00:13:09.098Z click stage(458,548) -> window(493,582)
+2026-10-23T00:13:12.735Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\G2_M.png
+2026-10-23T00:13:18.878Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\G3_end.png
+2026-10-23T00:13:18.896Z stage {"w":1014,"h":653,"swf":8}
+2026-10-23T00:13:18.897Z STEPS DONE

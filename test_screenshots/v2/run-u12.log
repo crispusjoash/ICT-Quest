@@ -1,0 +1,27 @@
+2026-10-23T00:21:00.144Z 200 /__shell/index.html
+2026-10-23T00:21:00.648Z 200 /__shell/renderer.js
+2026-10-23T00:21:00.651Z 200 /__ruffle/ruffle.js
+2026-10-23T00:21:00.823Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-23T00:21:00.864Z console[2] Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (ictl://app/__shell/index.html:0)
+2026-10-23T00:21:00.941Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-23T00:21:03.601Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:23)
+2026-10-23T00:21:03.603Z 200 /index.swf
+2026-10-23T00:21:03.705Z 200 /mainMenu.swf
+2026-10-23T00:21:10.127Z 200 /UNIT_1.2/index.swf
+2026-10-23T00:21:10.148Z click stage(845,377) -> window(888,411)
+2026-10-23T00:21:11.223Z 200 /UNIT_1.2/assets/varHolder.swf
+2026-10-23T00:21:11.230Z 200 /UNIT_1.2/xml/en/m0.xml
+2026-10-23T00:21:11.291Z 200 /UNIT_1.2/assets/menu.swf
+2026-10-23T00:21:11.469Z 200 /UNIT_1.2/xml/en/m1.xml
+2026-10-23T00:21:11.636Z 200 /UNIT_1.2/modules/m1.swf
+2026-10-23T00:21:24.410Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\u12_a.png
+2026-10-23T00:21:32.681Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\u12_b.png
+2026-10-23T00:21:32.686Z stage {"w":1014,"h":653,"swf":8}
+2026-10-23T00:21:32.687Z STEPS DONE

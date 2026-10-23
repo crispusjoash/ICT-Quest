@@ -1,0 +1,26 @@
+2026-10-23T00:04:51.683Z 200 /__shell/index.html
+2026-10-23T00:04:52.108Z 200 /__shell/renderer.js
+2026-10-23T00:04:52.113Z 200 /__ruffle/ruffle.js
+2026-10-23T00:04:52.265Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-23T00:04:52.302Z console[2] Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (ictl://app/__shell/index.html:0)
+2026-10-23T00:04:52.348Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-23T00:04:54.942Z 403 ictl://app/index.swf
+2026-10-23T00:04:54.945Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:22)
+2026-10-23T00:04:55.167Z console[2] Construction of AudioBufferSourceNode is not useful when context is closed. (ictl://app/__ruffle/core.ruffle.16d61072ac7fdc4d5013.js:1)
+2026-10-23T00:04:55.168Z console[2] Connecting nodes after the context has been closed is not useful. (ictl://app/__ruffle/core.ruffle.16d61072ac7fdc4d5013.js:1)
+2026-10-23T00:05:01.548Z click stage(275,528) -> window(310,562)
+2026-10-23T00:05:11.784Z click stage(595,211) -> window(630,245)
+2026-10-23T00:05:20.899Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\O0_before.png
+2026-10-23T00:05:21.116Z click stage(788,217) -> window(823,251)
+2026-10-23T00:05:22.713Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\O1_1s.png
+2026-10-23T00:05:25.822Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\O2_4s.png
+2026-10-23T00:05:31.936Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\O3_10s.png
+2026-10-23T00:05:31.941Z stage null
+2026-10-23T00:05:31.942Z STEPS DONE

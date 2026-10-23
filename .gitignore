@@ -1,0 +1,7 @@
+app/courses
+app/courses-branded
+app/content
+node_modules
+dist
+.cache
+__pycache__

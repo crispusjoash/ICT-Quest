@@ -1,0 +1,39 @@
+2026-10-23T00:22:47.859Z 200 /__shell/index.html
+2026-10-23T00:22:48.255Z 200 /__shell/renderer.js
+2026-10-23T00:22:48.259Z 200 /__ruffle/ruffle.js
+2026-10-23T00:22:48.421Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-23T00:22:48.459Z console[2] Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (ictl://app/__shell/index.html:0)
+2026-10-23T00:22:48.527Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-23T00:22:51.154Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:23)
+2026-10-23T00:22:51.158Z 200 /index.swf
+2026-10-23T00:22:51.273Z 200 /mainMenu.swf
+2026-10-23T00:22:57.635Z 200 /index_WORD.swf
+2026-10-23T00:22:57.722Z click stage(200,178) -> window(243,212)
+2026-10-23T00:22:57.728Z 200 /Word/main.swf
+2026-10-23T00:22:57.901Z 200 /Word/xml/en/courseStructureModel.xml
+2026-10-23T00:22:58.022Z 200 /Word/xml/en/main.xml
+2026-10-23T00:22:58.052Z 200 /Word/xml/en/menu.xml
+2026-10-23T00:22:58.082Z 200 /Word/xml/en/help.xml
+2026-10-23T00:22:58.102Z 200 /Word/xml/en/glossary.xml
+2026-10-23T00:22:58.203Z 200 /Word/Assets/assets.swf
+2026-10-23T00:22:58.598Z 200 /Word/Assets/show.swf
+2026-10-23T00:22:58.859Z 200 /Word/Assets/bulletLeftBox.swf
+2026-10-23T00:22:59.026Z 200 /Word/Assets/mcq.swf
+2026-10-23T00:22:59.260Z 200 /Word/Assets/hint.swf
+2026-10-23T00:22:59.505Z 200 /Word/Assets/submitButton.swf
+2026-10-23T00:22:59.614Z 200 /Word/Assets/bird.swf
+2026-10-23T00:22:59.704Z 200 /Word/help.swf
+2026-10-23T00:22:59.922Z 200 /Word/preferences.swf
+2026-10-23T00:23:00.188Z 200 /Word/glossary.swf
+2026-10-23T00:23:00.514Z 200 /Word/menu.swf
+2026-10-23T00:23:11.866Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\u16_a.png
+2026-10-23T00:23:20.007Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\u16_b.png
+2026-10-23T00:23:20.022Z stage {"w":1014,"h":653,"swf":8}
+2026-10-23T00:23:20.024Z STEPS DONE

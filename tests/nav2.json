@@ -1,0 +1,2 @@
+[{"wait":9000},{"shot":"nav2_a_menu"},
+ {"click":[275,528]},{"wait":11000},{"shot":"nav2_b_mindmap"}]

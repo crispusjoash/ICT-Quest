@@ -1,0 +1,39 @@
+2026-10-23T00:21:36.104Z 200 /__shell/index.html
+2026-10-23T00:21:36.524Z 200 /__shell/renderer.js
+2026-10-23T00:21:36.527Z 200 /__ruffle/ruffle.js
+2026-10-23T00:21:36.675Z 200 /__ruffle/core.ruffle.16d61072ac7fdc4d5013.js
+2026-10-23T00:21:36.714Z console[2] Electron Security Warning (Insecure Content-Security-Policy) This renderer process has either no Content Security
+  Policy set or a policy with "unsafe-eval" enabled. This exposes users of
+  this app to unnecessary security risks.
+
+For more information and help, consult
+https://electronjs.org/docs/tutorial/security.
+This warning will not show up
+once the app is packaged. (ictl://app/__shell/index.html:0)
+2026-10-23T00:21:36.787Z 200 /__ruffle/172de42e6619eac8f371.wasm
+2026-10-23T00:21:39.371Z console[1] [ictl] index.swf loaded (ictl://app/__shell/renderer.js:23)
+2026-10-23T00:21:39.374Z 200 /index.swf
+2026-10-23T00:21:39.476Z 200 /mainMenu.swf
+2026-10-23T00:21:45.910Z 200 /index_UCB.swf
+2026-10-23T00:21:45.982Z 200 /UCB/main.swf
+2026-10-23T00:21:45.993Z click stage(638,528) -> window(681,562)
+2026-10-23T00:21:46.145Z 200 /UCB/xml/en/courseStructureModel.xml
+2026-10-23T00:21:46.294Z 200 /UCB/xml/en/main.xml
+2026-10-23T00:21:46.318Z 200 /UCB/xml/en/menu.xml
+2026-10-23T00:21:46.356Z 200 /UCB/xml/en/help.xml
+2026-10-23T00:21:46.374Z 200 /UCB/xml/en/glossary.xml
+2026-10-23T00:21:46.494Z 200 /UCB/Assets/assets.swf
+2026-10-23T00:21:46.923Z 200 /UCB/Assets/show.swf
+2026-10-23T00:21:47.200Z 200 /UCB/Assets/bulletLeftBox.swf
+2026-10-23T00:21:47.415Z 200 /UCB/Assets/mcq.swf
+2026-10-23T00:21:47.637Z 200 /UCB/Assets/hint.swf
+2026-10-23T00:21:47.875Z 200 /UCB/Assets/submitButton.swf
+2026-10-23T00:21:47.966Z 200 /UCB/Assets/bird.swf
+2026-10-23T00:21:48.063Z 200 /UCB/help.swf
+2026-10-23T00:21:48.271Z 200 /UCB/preferences.swf
+2026-10-23T00:21:48.563Z 200 /UCB/glossary.swf
+2026-10-23T00:21:48.904Z 200 /UCB/menu.swf
+2026-10-23T00:22:00.242Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\u13_a.png
+2026-10-23T00:22:08.481Z shot C:\Users\JOASH\Documents\Codex\2026-10-21\he\work\fusionict-rebrand-v2\test_screenshots\v2\u13_b.png
+2026-10-23T00:22:08.485Z stage {"w":1014,"h":653,"swf":8}
+2026-10-23T00:22:08.486Z STEPS DONE
