@@ -5,3 +5,4 @@ node_modules
 dist
 .cache
 __pycache__
+test_screenshots/flash

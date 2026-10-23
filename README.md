@@ -33,5 +33,5 @@ lesson Next/Back, MCQ select/submit, Hangman game (correct letters), packaged ex
 - `DefineMorphShape2`, button colour transforms and AS-set colours are not remapped.
 - One lesson text mentions `certificate@fusion-universal.com` (IIE module 5 section 1) - lesson content, left unchanged.
 - Wrong-letter behaviour in Hangman and full-length quizzes/scoring across all 1,700 SWFs are not verified.
-- Original blank-screen: reproduced once (1 of ~10 identical click sequences) on branded content, not reproduced in 4 branded + 4 original reruns; cause not proven.
+- Original blank-screen: reproduced once (1 of ~10 identical click sequences) on branded content, not reproduced in 4 branded + 4 original reruns; cause not proven.`r`n- Original Flash 9 projector (`index.exe`) on this PC shows only a blank white stage in 5 launches (default, `index.swf`, `mainMenu.swf`, maximized, and from `E:`; E: file count unchanged). It cannot serve as a reference for Hangman behaviour here; the blank is a projector/Windows rendering problem, not missing content. Screenshots in `test_screenshots/flash` show the desktop and are git-ignored.
 - Provenance/licence: no licence or copyright file ships with the app. Private testing only; do not redistribute (see report).
