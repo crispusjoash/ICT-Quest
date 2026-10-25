@@ -1,0 +1,3 @@
+[{"wait": 11000}, {"click": [275, 528]}, {"wait": 12000}, {"click": [595, 211]}, {"wait": 10000}, {"click": [390, 200]}, {"wait": 15000},
+ {"eval": "(()=>{window.__ev=[];const c=window.ictlPlayer.shadowRoot.querySelector('canvas');for(const t of ['pointermove','pointerdown','pointerup'])c.addEventListener(t,e=>window.__ev.push(t+' tr='+e.isTrusted+' off='+Math.round(e.offsetX)+','+Math.round(e.offsetY)),true);const r=c.getBoundingClientRect();return JSON.stringify({z:outerWidth/innerWidth,dpr:devicePixelRatio,cr:[r.left,r.top,r.width,r.height]})})()"},
+ {"click": [978, 632]}, {"wait": 1500}, {"eval": "JSON.stringify(window.__ev)"}]

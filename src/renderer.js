@@ -73,6 +73,24 @@ setInterval(() => {
 }, 1000);
 window.addEventListener('error', (e) => { if (/capacity overflow|unreachable|RuntimeError/i.test(String(e.message))) recover(e.message); });
 
+// Window zoom (fit-to-screen) changes devicePixelRatio but not the player's CSS size, and Ruffle only refreshes its
+// render scale and mouse mapping when its canvas CSS size changes. After any zoom change, nudge the size by 1px
+// for a moment so Ruffle re-measures; otherwise clicks land in the wrong place when the window is resized.
+let nudgeTimer = null, lastDpr = 0;
+function nudgePlayer() {
+  const p = window.ictlPlayer;
+  if (!p) return;
+  p.style.width = '1013px';
+  p.style.height = '652px';
+  setTimeout(() => { p.style.width = ''; p.style.height = ''; }, 120);
+}
+function scheduleNudge() {
+  clearTimeout(nudgeTimer);
+  nudgeTimer = setTimeout(() => { lastDpr = window.devicePixelRatio; nudgePlayer(); }, 150);
+}
+window.addEventListener('resize', scheduleNudge);
+setInterval(() => { if (window.ictlPlayer && window.devicePixelRatio !== lastDpr) scheduleNudge(); }, 500);
+
 window.addEventListener('DOMContentLoaded', () => {
   const player = window.RufflePlayer.newest().createPlayer();
   document.getElementById('player-host').appendChild(player);
@@ -97,15 +115,30 @@ window.addEventListener('DOMContentLoaded', () => {
     return { x: r.left, y: r.top };
   };
   const canvas = () => window.ictlPlayer && window.ictlPlayer.shadowRoot && window.ictlPlayer.shadowRoot.querySelector('canvas');
-  // Chromium divides offsetX/Y of script-dispatched events by the page zoom a second time, and Ruffle reads
-  // offsetX/Y, so synthetic coordinates are pre-multiplied by the zoom to land on the intended stage pixel.
+  // For script-dispatched events Chromium computes offsetX/Y as clientX / scale - canvasLeft, i.e. it treats clientX
+  // as already scaled by the page zoom / display scale, and Ruffle reads offsetX/Y. Solve the scale from a probe event
+  // (offset = X / scale - left) and pre-multiply, so the offset equals the intended CSS position within the canvas.
+  const rawEvent = (type, x, y, extra) => new PointerEvent(type, Object.assign({ bubbles: true, cancelable: true,
+    composed: true, pointerId: 1, pointerType: 'mouse', isPrimary: true, clientX: x, clientY: y, button: 0 }, extra));
+  const calibrate = () => {
+    const c = canvas();
+    if (!c) return { kx: 1, ky: 1 };
+    const r = c.getBoundingClientRect();
+    const X = 1000, Y = 700;
+    let got = null;
+    const probe = (e) => { got = { x: e.offsetX, y: e.offsetY }; };
+    c.addEventListener('pointermove', probe, true);
+    c.dispatchEvent(rawEvent('pointermove', X, Y, { buttons: 0 }));
+    c.removeEventListener('pointermove', probe, true);
+    if (!got) return { kx: 1, ky: 1 };
+    const kx = X / (got.x + r.left), ky = Y / (got.y + r.top);
+    return { kx: isFinite(kx) && kx > 0.2 && kx < 5 ? kx : 1, ky: isFinite(ky) && ky > 0.2 && ky < 5 ? ky : 1 };
+  };
   const fire = (type, cx, cy, extra) => {
     const c = canvas();
     if (!c) return;
-    const z = (window.outerWidth / window.innerWidth) || 1;
-    const o = stageOrigin();
-    c.dispatchEvent(new PointerEvent(type, Object.assign({ bubbles: true, cancelable: true, composed: true, pointerId: 1,
-      pointerType: 'mouse', isPrimary: true, clientX: o.x + (cx - o.x) * z, clientY: o.y + (cy - o.y) * z, button: 0 }, extra)));
+    const k = calibrate();
+    c.dispatchEvent(rawEvent(type, cx * k.kx, cy * k.ky, extra));
   };
   const centre = (t) => { const o = stageOrigin(); return { x: o.x + t.x, y: o.y + t.y }; };
   const hit = (ev) => {
@@ -124,6 +157,8 @@ window.addEventListener('DOMContentLoaded', () => {
     if (!window.__ictlAssist || !ev.isTrusted || ev.button !== 0 || !host().contains(ev.target)) return;
     const t = hit(ev);
     if (!t) return;
+    const c0 = centre(t);
+    if (Math.abs(ev.clientX - c0.x) <= 8 && Math.abs(ev.clientY - c0.y) <= 8) return; // on the arrow: Flash handles it natively
     ev.stopImmediatePropagation(); ev.preventDefault();
     rerouted = t;
     const c = centre(t);
