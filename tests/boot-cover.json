@@ -1,0 +1,2 @@
+[{"wait": 1200}, {"shot": "bc_1"}, {"wait": 3000}, {"shot": "bc_2"}, {"wait": 6000}, {"shot": "bc_3_menu"}, {"click": [275, 528]}, {"wait": 500}, {"shot": "bc_4_click"}, {"wait": 2500}, {"shot": "bc_5"}, {"wait": 9000}, {"shot": "bc_6"},
+ {"eval": "window.ictl.minimize===undefined"}]

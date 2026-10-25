@@ -4,14 +4,18 @@ Only the RGB(A) bytes of solid fills, gradient stops, line styles (DefineShape 1
 and text colours (DefineText/2, DefineEditText) are rewritten in place. No tag is resized, no record is
 re-encoded, no ActionScript is touched. Every transform is verified by re-parsing and comparing the tag
 stream (types + lengths + all non-colour bytes) between input and output.
+
+Pink/magenta UI colours are moved to the purple hue only: HSL saturation and lightness are preserved, so
+the original light/dark and weak/strong relationships remain intact. Non-pink colours are untouched.
 """
 import colorsys
 import struct
 import zlib
 
-PURPLE = (0x24, 0x11, 0x3D)
-AMBER = (0xE8, 0xA4, 0x2B)
-CREAM = (0xFF, 0xF4, 0xDE)
+# Hue-only target: 269 degrees is the violet used by the rest of the purple palette. Keeping S/L means a
+# light pink tint stays a light lavender tint and a deep pink stays a deep purple, rather than flattening
+# every UI colour to one swatch.
+PURPLE_HUE = 269.0 / 360.0
 
 # ---------------------------------------------------------------- bit reader
 class Bits:
@@ -80,23 +84,17 @@ def is_pink(r, g, b):
 
 
 def remap_shape_color(r, g, b):
-    """Pink/magenta tints -> amber tints (keeps light tints light, dark shades dark)."""
+    """Pink/magenta UI tints -> purple tints (HSL hue only; saturation/lightness preserved)."""
     if not is_pink(r, g, b):
         return (r, g, b)
-    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-    f = min(1.0, s / 0.8)
-    base = [255 + (AMBER[i] - 255) * f for i in range(3)]
-    k = min(1.0, v / 0.9)
-    return tuple(int(round(c * k)) for c in base)
+    h, l, s = colorsys.rgb_to_hls(r / 255, g / 255, b / 255)
+    nr, ng, nb = colorsys.hls_to_rgb(PURPLE_HUE, l, s)
+    return (int(round(nr * 255)), int(round(ng * 255)), int(round(nb * 255)))
 
 
 def remap_text_color(r, g, b):
-    """Pink text -> deep purple (amber text on white has poor contrast)."""
-    if not is_pink(r, g, b):
-        return (r, g, b)
-    h, s, v = colorsys.rgb_to_hsv(r / 255, g / 255, b / 255)
-    f = min(1.0, s / 0.7)
-    return tuple(int(round(255 + (PURPLE[i] - 255) * f)) for i in range(3))
+    """Pink text -> purple text with the same tone (readable against the original backgrounds)."""
+    return remap_shape_color(r, g, b)
 
 # ---------------------------------------------------------------- shape parsing
 class Edit:

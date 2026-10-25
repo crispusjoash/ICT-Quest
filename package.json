@@ -1,8 +1,8 @@
 {
-  "name": "ict-learning",
-  "productName": "ICT Learning",
+  "name": "ict-quest",
+  "productName": "ICT Quest",
   "version": "0.2.0",
-  "description": "Offline Windows player for the re-coloured ICT Learning course set (Ruffle in Electron)",
+  "description": "ICT Quest — Explore. Learn. Practice. Offline Windows ICT course (Ruffle in Electron)",
   "main": "src/main.js",
   "scripts": {
     "build:brand": "powershell -NoProfile -File scripts/build-brand.ps1",

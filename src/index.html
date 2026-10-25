@@ -2,15 +2,96 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>ICT Learning</title>
+  <title>ICT Quest</title>
   <style>
-    html, body { margin: 0; height: 100%; background: #24113D; overflow: hidden; }
-    #player-host { position: fixed; inset: 0; }
-    #player-host > * { width: 100%; height: 100%; display: block; }
+    :root {
+      --violet-950: #14082b; --violet-900: #1c0b3a; --violet-800: #2a1252; --violet-600: #5b2aa6;
+      --violet-300: #b99cf0; --gold: #f4c85c; --gold-soft: #ffe296; --ink: #f4efff;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--violet-950); color: var(--ink);
+      font-family: 'Segoe UI Variable', 'Segoe UI', system-ui, sans-serif; user-select: none; }
+    #app { position: fixed; inset: 0; display: flex; flex-direction: column;
+      background: radial-gradient(1200px 700px at 30% -10%, #3a1a6e 0%, transparent 60%),
+                  linear-gradient(180deg, #1c0b3a 0%, #120626 100%); }
+
+    /* ---- title bar ---- */
+    #titlebar { flex: 0 0 40px; display: flex; align-items: center; padding-left: 14px; gap: 10px;
+      background: linear-gradient(180deg, #2f1560 0%, #22104a 100%);
+      border-bottom: 1px solid rgba(244, 200, 92, .35); box-shadow: 0 2px 12px rgba(0, 0, 0, .35);
+      -webkit-app-region: drag; position: relative; z-index: 5; }
+    #titlebar img { width: 22px; height: 22px; border-radius: 6px; }
+    #titlebar .name { font-weight: 700; letter-spacing: .16em; font-size: 12.5px; }
+    #titlebar .name b { color: var(--gold); font-weight: 700; }
+    #titlebar .tag { font-size: 10.5px; letter-spacing: .22em; color: var(--violet-300); opacity: .8; text-transform: uppercase;
+      margin-left: 6px; padding-left: 12px; border-left: 1px solid rgba(185, 156, 240, .3); }
+    #titlebar .spacer { flex: 1; }
+    #controls { display: flex; height: 100%; -webkit-app-region: no-drag; }
+    #controls button { width: 48px; height: 100%; border: 0; background: transparent; color: var(--ink); cursor: default;
+      display: grid; place-items: center; transition: background .12s; }
+    #controls button:hover { background: rgba(255, 255, 255, .12); }
+    #controls button:active { background: rgba(255, 255, 255, .2); }
+    #controls button.close:hover { background: #d92f4a; }
+    #controls svg { width: 11px; height: 11px; stroke: currentColor; fill: none; stroke-width: 1.1; }
+    #controls .restore-icon { display: none; }
+    body.maximized #controls .max-icon { display: none; }
+    body.maximized #controls .restore-icon { display: block; }
+
+    /* ---- stage ---- */
+    #stage-wrap { flex: 1; display: grid; place-items: center; min-height: 0; }
+    #stage { position: relative; width: 1014px; height: 653px; background: #fff; overflow: hidden;
+      border-radius: 10px; box-shadow: 0 0 0 1px rgba(244, 200, 92, .35), 0 18px 60px rgba(0, 0, 0, .6); }
+    #player-host { position: absolute; inset: 0; }
+    #player-host > * { width: 1014px; height: 653px; display: block; }
+
+    /* ---- loading cover: hides blank frames between movies ---- */
+    #cover { position: absolute; inset: 0; z-index: 3; display: grid; place-items: center; pointer-events: none;
+      background: radial-gradient(700px 420px at 50% 35%, #3b1c70 0%, transparent 70%), linear-gradient(180deg, #24104a, #150830);
+      opacity: 1; transition: opacity .28s ease; }
+    #cover.off { opacity: 0; }
+    #cover .box { text-align: center; }
+    #cover .box img { width: 92px; height: 92px; filter: drop-shadow(0 8px 24px rgba(244, 200, 92, .25)); }
+    #cover h1 { margin: 16px 0 4px; font-size: 30px; letter-spacing: .3em; font-weight: 800; padding-left: .3em; }
+    #cover h1 b { color: var(--gold); }
+    #cover p { margin: 0 0 22px; font-size: 11px; letter-spacing: .32em; color: var(--violet-300); text-transform: uppercase; }
+    #cover .bar { width: 220px; height: 3px; margin: 0 auto; border-radius: 3px; background: rgba(255, 255, 255, .12); overflow: hidden; }
+    #cover .bar i { display: block; width: 40%; height: 100%; border-radius: 3px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent); animation: slide 1.15s ease-in-out infinite; }
+    #cover .msg { margin-top: 14px; font-size: 11px; color: var(--violet-300); min-height: 14px; letter-spacing: .05em; }
+    @keyframes slide { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
   </style>
 </head>
 <body>
-  <div id="player-host"></div>
+  <div id="app">
+    <header id="titlebar">
+      <img src="/__shell/assets/emblem.png" alt="">
+      <span class="name">ICT <b>QUEST</b></span>
+      <span class="tag">Explore · Learn · Practice</span>
+      <span class="spacer"></span>
+      <div id="controls">
+        <button id="btn-min" title="Minimize" aria-label="Minimize"><svg viewBox="0 0 11 11"><path d="M0 5.5h11"/></svg></button>
+        <button id="btn-max" title="Maximize" aria-label="Maximize">
+          <svg class="max-icon" viewBox="0 0 11 11"><rect x=".5" y=".5" width="10" height="10"/></svg>
+          <svg class="restore-icon" viewBox="0 0 11 11"><rect x=".5" y="2.5" width="8" height="8"/><path d="M2.5 2.5v-2h8v8h-2"/></svg>
+        </button>
+        <button id="btn-close" class="close" title="Close" aria-label="Close"><svg viewBox="0 0 11 11"><path d="M0 0l11 11M11 0L0 11"/></svg></button>
+      </div>
+    </header>
+    <main id="stage-wrap">
+      <div id="stage">
+        <div id="player-host"></div>
+        <div id="cover">
+          <div class="box">
+            <img src="/__shell/assets/emblem.png" alt="">
+            <h1>ICT <b>QUEST</b></h1>
+            <p>Explore · Learn · Practice</p>
+            <div class="bar"><i></i></div>
+            <div class="msg" id="cover-msg">Loading your course…</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
   <script src="/__ruffle/ruffle.js"></script>
   <script src="/__shell/renderer.js"></script>
 </body>

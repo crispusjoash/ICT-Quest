@@ -8,7 +8,10 @@ fs.mkdirSync(SHOTS, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function shot(win, name) {
-  const img = await win.capturePage();
+  let img;
+  for (let i = 0; ; i++) { // capture fails transiently while the window is occluded/minimised
+    try { win.show(); img = await win.capturePage(); break; } catch (e) { if (i >= 5) throw e; await sleep(1000); }
+  }
   const file = path.join(SHOTS, name + '.png');
   fs.writeFileSync(file, img.toPNG());
   return file;
@@ -17,12 +20,9 @@ async function shot(win, name) {
 // Map stage coordinates (Flash pixels) to window coordinates. The course movies set Stage.scaleMode=noScale,
 // so Ruffle draws them at 1:1 centred in the window (verified: stage spans 1014px of the 1084px client area).
 async function stageToWindow(win, sx, sy) {
-  const m = await win.webContents.executeJavaScript(`(() => {
-    const p = window.ictlPlayer; const md = p && p.metadata;
-    return { w: innerWidth, h: innerHeight, sw: (md && md.width) || 1014, sh: (md && md.height) || 653 };
-  })()`);
-  const scale = 1;
-  return { x: Math.round((m.w - m.sw * scale) / 2 + sx * scale), y: Math.round((m.h - m.sh * scale) / 2 + sy * scale) };
+  const r = await win.webContents.executeJavaScript(`(() => { const b = window.ictlPlayer.getBoundingClientRect(); return { x: b.left, y: b.top }; })()`);
+  const z = win.webContents.getZoomFactor();
+  return { x: Math.round((r.x + sx) * z), y: Math.round((r.y + sy) * z) };
 }
 
 async function click(win, sx, sy) {

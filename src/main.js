@@ -1,18 +1,33 @@
-// ICT Learning offline player (Electron main process).
+// ICT Quest offline player (Electron main process).
 // Serves the course tree through a private ictl:// scheme so that:
 //  - absolute paths inside the Flash content ("/index.swf") resolve to the course root,
 //  - no file:// / webSecurity workarounds are needed,
 //  - every request is logged (misses show up as asset-loading errors),
 //  - any network request is blocked (the app is offline by construction).
-const { app, BrowserWindow, Menu, protocol, session } = require('electron');
+const { app, BrowserWindow, Menu, ipcMain, protocol, screen, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
+app.setName('ICT Quest');
 
 const ROOT = path.resolve(__dirname, '..');
 const SHELL_DIR = path.resolve(__dirname);
 const RUFFLE_DIR = path.join(ROOT, 'vendor', 'ruffle');
 const CONTENT_DIR = path.resolve(process.env.ICTL_CONTENT || path.join(ROOT, 'app', 'content'));
 const LOG_FILE = process.env.ICTL_LOG || path.join(app.getPath('userData'), 'ictl-run.log');
+let courseWindow;
+let entryLoads = 0;
+let returnRestartPending = false;
+
+// The shell lays the 1014x653 course stage out in a 1046x717 design box (title bar included) and the window's
+// zoom factor scales that box to whatever size the window has, so the course always fits the screen.
+const DESIGN_W = 1046, DESIGN_H = 717;
+function fitZoom(win) {
+  if (win.isDestroyed() || win.isMinimized()) return;
+  const [w, h] = win.getContentSize();
+  if (w < 100 || h < 100) return;
+  const z = Math.min(w / DESIGN_W, h / DESIGN_H);
+  win.webContents.setZoomFactor(Math.max(0.4, Math.min(z, 3)));
+}
 
 const MIME = {
   '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json',
@@ -43,21 +58,37 @@ function resolveRequest(urlStr) {
 }
 
 function createWindow() {
+  const work = screen.getPrimaryDisplay().workAreaSize;
+  const z0 = Math.min((work.width * 0.94) / DESIGN_W, (work.height * 0.94) / DESIGN_H, 1.25);
   const win = new BrowserWindow({
-    useContentSize: true,
-    width: 1100, height: 720, minWidth: 1014, minHeight: 653, // content is drawn 1:1 (Stage.noScale), so never go below its size
-    title: 'ICT Learning',
-    backgroundColor: '#24113D',
-    autoHideMenuBar: true,
+    width: Math.round(DESIGN_W * z0), height: Math.round(DESIGN_H * z0),
+    minWidth: 523, minHeight: 359,
+    frame: false, show: false,
+    title: 'ICT Quest',
+    backgroundColor: '#14082B',
     icon: path.join(SHELL_DIR, 'assets', 'icon.png'),
     webPreferences: { contextIsolation: true, nodeIntegration: false, sandbox: false,
-      preload: path.join(SHELL_DIR, 'preload.js') },
+      backgroundThrottling: false, preload: path.join(SHELL_DIR, 'preload.js') },
   });
+  win.once('ready-to-show', () => win.show());
+  win.center();
+  const sendMax = () => { if (!win.isDestroyed()) win.webContents.send('win:maximized', win.isMaximized() || win.isFullScreen()); };
+  for (const ev of ['resize', 'maximize', 'unmaximize', 'enter-full-screen', 'leave-full-screen']) {
+    win.on(ev, () => { fitZoom(win); sendMax(); });
+  }
+  win.webContents.on('did-finish-load', () => { win.webContents.setVisualZoomLevelLimits(1, 1); fitZoom(win); sendMax(); });
   win.webContents.on('console-message', (_e, level, message, line, source) => {
     if (level >= 2 || /\[ictl\]/.test(message)) log(`console[${level}] ${message} (${source}:${line})`);
   });
   win.webContents.on('render-process-gone', (_e, d) => log(`RENDERER GONE ${JSON.stringify(d)}`));
   win.webContents.on('unresponsive', () => log('RENDERER UNRESPONSIVE'));
+  // The course reloads /index.swf when its close button returns to the main menu. Keeping the old
+  // Ruffle instance alive across that transition can leave old AVM1 events queued and crash the next
+  // unit. A new shell creates a fresh player while preserving the course's own main-menu navigation.
+  win.webContents.on('did-start-navigation', () => {
+    entryLoads = 0;
+    returnRestartPending = false;
+  });
   win.loadURL('ictl://app/__shell/index.html');
   Menu.setApplicationMenu(Menu.buildFromTemplate([{ label: 'Course', submenu: [
     { label: 'Restart at main menu', accelerator: 'CmdOrCtrl+R', click: () => { log('manual restart'); win.loadURL('ictl://app/__shell/index.html'); } },
@@ -66,8 +97,31 @@ function createWindow() {
   return win;
 }
 
+ipcMain.on('win:minimize', (e) => BrowserWindow.fromWebContents(e.sender)?.minimize());
+ipcMain.on('win:toggle-maximize', (e) => {
+  const w = BrowserWindow.fromWebContents(e.sender);
+  if (w) { if (w.isFullScreen()) w.setFullScreen(false); else if (w.isMaximized()) w.unmaximize(); else w.maximize(); }
+});
+ipcMain.on('win:close', (e) => BrowserWindow.fromWebContents(e.sender)?.close());
+ipcMain.on('ictl:log', (_e, msg) => log(`shell ${msg}`));
+
 app.whenReady().then(() => {
   protocol.handle('ictl', async (request) => {
+    const pathname = new URL(request.url).pathname;
+    if (courseWindow && !courseWindow.isDestroyed() && !/^\/__(shell|ruffle)\//.test(pathname)) {
+      courseWindow.webContents.send('ictl:asset', pathname);
+    }
+    if (pathname === '/index.swf') {
+      if (entryLoads++ > 0 && !returnRestartPending) {
+        returnRestartPending = true;
+        log('return to main menu: starting a fresh Flash player');
+        setTimeout(() => {
+          if (courseWindow && !courseWindow.isDestroyed()) {
+            courseWindow.loadURL('ictl://app/__shell/index.html').catch((err) => log(`restart failed ${err}`));
+          }
+        }, 100);
+      }
+    }
     const file = resolveRequest(request.url);
     if (!file) { log(`403 ${request.url}`); return new Response('forbidden', { status: 403 }); }
     try {
@@ -91,6 +145,7 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
 
   const win = createWindow();
+  courseWindow = win;
   if (process.env.ICTL_SMOKE) setTimeout(() => app.quit(), Number(process.env.ICTL_SMOKE));
   // Test hook: ICTL_DRIVER=<module> receives (win, log) and may drive the UI, then quit the app.
   if (process.env.ICTL_DRIVER) {

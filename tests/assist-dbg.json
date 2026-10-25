@@ -1,0 +1,4 @@
+[{"wait": 9000}, {"click": [275, 528]}, {"wait": 10000}, {"click": [595, 211]}, {"wait": 9000}, {"click": [390, 200]}, {"wait": 14000}, {"shot": "d_0"},
+ {"eval": "window.__ictlAssist=false"}, {"click": [962, 620]}, {"wait": 5000}, {"shot": "d_1_noassist"},
+ {"eval": "window.__ictlAssist=true"}, {"click": [962, 620]}, {"wait": 5000}, {"shot": "d_2_assist_center"},
+ {"click": [978, 632]}, {"wait": 5000}, {"shot": "d_3_assist_edge"}]

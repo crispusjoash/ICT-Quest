@@ -1,9 +1,12 @@
 """Bitmap pass for the course SWFs (only image tags are rewritten; everything else is copied byte-for-byte).
 
-1. Fusion logo bitmaps (matched by payload hash, see LOGO_HASHES) are replaced by ICT Learning wordmarks of the
-   same pixel size (alpha preserved for JPEG3).
-2. Pink/magenta pixels in remaining bitmaps are re-tinted to the amber palette (hue band + saturation gate, so
-   skin tones, blues and greys are not touched). Lossless palettes are remapped in place; JPEG/ARGB are re-encoded.
+1. Fusion Universal logo bitmaps (matched by payload hash) are removed. Alpha-capable JPEG3 images become
+   fully transparent at their original dimensions. The opaque 196x89 preloader image keeps its original white
+   rectangle and shows a centred ICT Quest name in place of the removed logo.
+2. Pink/magenta pixels in the remaining bitmaps are moved to the purple hue with their HSL saturation and
+   lightness preserved. The original hue band + saturation/value gate still protects skin tones and photos.
+   Lossless palettes are remapped in place; JPEG/ARGB are re-encoded at their original dimensions/alpha.
+
 Reads courses-branded/<rel> when present (earlier pass output) else courses/<rel>. Writes courses-branded/<rel>.
 Usage: python brand-images.py [--only REL ...]
 """
@@ -14,6 +17,7 @@ import os
 import struct
 import sys
 import zlib
+from collections import Counter
 
 from PIL import Image, ImageChops, ImageDraw, ImageFont
 
@@ -24,60 +28,14 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 SRC = os.path.join(ROOT, 'app', 'courses')
 OUT = os.path.join(ROOT, 'app', 'courses-branded')
 
-PURPLE, AMBER, CREAM = swfcolor.PURPLE, swfcolor.AMBER, swfcolor.CREAM
-# md5[:10] of the image payload (bytes after the 2-byte character id) -> (kind, w, h)
+# md5[:10] of the image payload (bytes after the 2-byte character id) -> (width, height)
 LOGO_HASHES = {
-    '1d0c119e1d': ('small', 106, 47),   # white "fusion universal" header logo (IIE menu/main/help/glossary...)
-    '220e058f6f': ('small', 106, 47),   # same logo in UNIT_1.x menus
-    '125b41ec7f': ('splash', 196, 89),  # pink logo on white (IIE/main.swf preloader)
+    '1d0c119e1d': (106, 47),   # white "fusion universal" header logo (IIE menu/main/help/glossary...)
+    '220e058f6f': (106, 47),   # same logo in UNIT_1.x menus
+    '125b41ec7f': (196, 89),   # pink logo on white (IIE/main.swf preloader)
 }
-H_LO, H_HI = 202, 248  # 285..350 degrees on Pillow's 0..255 hue scale
+H_LO, H_HI = 202, 248          # 285..350 degrees on Pillow's 0..255 hue scale
 SAT_MIN, VAL_MIN = 0.12, 0.25
-
-
-def font(size):
-    for name in ('arialbd.ttf', 'segoeuib.ttf', 'DejaVuSans-Bold.ttf'):
-        try:
-            return ImageFont.truetype(name, size)
-        except OSError:
-            continue
-    return ImageFont.load_default()
-
-
-def logo_small(w, h):
-    """Deep-purple 'ICT Learning' on transparent (sits on the amber header). Returns (RGB, alpha)."""
-    a = Image.new('L', (w * 4, h * 4), 0)
-    d = ImageDraw.Draw(a)
-    # single line, upper half: the header crops the lower part of this bitmap on some screens
-    d.text((w * 2, h * 4 * 0.36), 'ICT Learning', fill=255, font=font(h * 4 * 0.34), anchor='mm')
-    a = a.resize((w, h), Image.LANCZOS)
-    return Image.new('RGB', (w, h), PURPLE), a
-
-
-def logo_splash(w, h):
-    im = Image.new('RGB', (w, h), (255, 255, 255))
-    d = ImageDraw.Draw(im)
-    d.rectangle([2, 2, w - 3, h - 3], fill=PURPLE, outline=AMBER, width=3)
-    d.text((w / 2, h * 0.36), 'ICT', fill=AMBER, font=font(h * 0.30), anchor='mm')
-    d.text((w / 2, h * 0.68), 'Learning', fill=CREAM, font=font(h * 0.19), anchor='mm')
-    return im
-
-
-def retint(rgb):
-    """Pillow RGB image -> RGB image with pink pixels moved to amber tints. Returns (img, changed_pixels>0)."""
-    h, s, v = rgb.convert('HSV').split()
-    mask = ImageChops.multiply(
-        ImageChops.multiply(h.point(lambda x: 255 if H_LO <= x <= H_HI else 0),
-                            s.point(lambda x: 255 if x >= SAT_MIN * 255 else 0)),
-        v.point(lambda x: 255 if x >= VAL_MIN * 255 else 0))
-    if mask.getbbox() is None:
-        return rgb, False
-    k = v.point(lambda x: int(255 * min(1.0, x / 255 / 0.9)))
-    out = []
-    for i, band in enumerate(rgb.split()):
-        tint = s.point(lambda x, c=AMBER[i]: int(255 - (255 - c) * min(1.0, x / 255 / 0.8)))
-        out.append(Image.composite(ImageChops.multiply(tint, k), band, mask))
-    return Image.merge('RGB', out), True
 
 
 def jpeg_bytes(im):
@@ -96,22 +54,79 @@ def tag_bytes(code, payload):
     return struct.pack('<HI', (code << 6) | 0x3F, len(payload)) + payload
 
 
+def retint(rgb):
+    """Pillow RGB image -> RGB image with pink pixels moved to purple. Returns (img, changed)."""
+    h, s, v = rgb.convert('HSV').split()
+    mask = ImageChops.multiply(
+        ImageChops.multiply(h.point(lambda x: 255 if H_LO <= x <= H_HI else 0),
+                            s.point(lambda x: 255 if x >= SAT_MIN * 255 else 0)),
+        v.point(lambda x: 255 if x >= VAL_MIN * 255 else 0))
+    box = mask.getbbox()
+    if box is None:
+        return rgb, False
+
+    src, msk = rgb.load(), mask.load()
+    out = rgb.copy()
+    dst = out.load()
+    changed = False
+    x0, y0, x1, y1 = box
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            if msk[x, y]:
+                c = src[x, y]
+                n = swfcolor.remap_shape_color(*c)
+                if n != c:
+                    dst[x, y] = n
+                    changed = True
+    return out, changed
+
+
+def neutral_border(im):
+    """Most common colour on the image border (the local background behind an opaque logo)."""
+    w, h = im.size
+    px = im.load()
+    samples = [px[x, 0] for x in range(w)] + [px[x, h - 1] for x in range(w)]
+    samples += [px[0, y] for y in range(1, h - 1)] + [px[w - 1, y] for y in range(1, h - 1)]
+    try:
+        return Counter(samples).most_common(1)[0][0]
+    except IndexError:
+        return (255, 255, 255)
+
+
+def splash_wordmark(w, h, bg):
+    """Premium ICT Quest logo panel, within the original preloader bitmap's dimensions."""
+    import logo_design
+    return logo_design.logo(w, h)
+
+
+def remove_logo(code, body, cid, w, h, stats):
+    """Return an image-tag payload with the logo erased, or None if this tag cannot represent it."""
+    if code == 35:  # JPEG + zlib alpha: transparent at the original size
+        im = Image.new('RGB', (w, h), swfcolor.remap_shape_color(0xEE, 0x26, 0x90))
+        j = jpeg_bytes(im)
+        stats['logos'] += 1
+        return cid + struct.pack('<I', len(j)) + j + zlib.compress(b'\x00' * (w * h), 9)
+    if code == 21:  # opaque preloader JPEG: same white rectangle, now with the app name
+        bg = neutral_border(open_jpeg(body))
+        im = splash_wordmark(w, h, bg) if (w, h) == (196, 89) else Image.new('RGB', (w, h), bg)
+        stats['logos'] += 1
+        return cid + jpeg_bytes(im)
+    if code == 36:  # premultiplied ARGB lossless: fully transparent, same dimensions/format
+        stats['logos'] += 1
+        return cid + body[:5] + zlib.compress(b'\x00' * (w * h * 4), 9)
+    return None
+
+
 def transform_tag(code, data, stats):
     """Return new payload bytes for an image tag, or None to keep it."""
     cid = data[:2]
     body = data[2:]
     key = hashlib.md5(body).hexdigest()[:10]
-    if code in (21, 35) and key in LOGO_HASHES:
-        kind, w, h = LOGO_HASHES[key]
-        if code == 35 and kind == 'small':
-            rgb, alpha = logo_small(w, h)
-            stats['logos'] += 1
-            j = jpeg_bytes(rgb)
-            return cid + struct.pack('<I', len(j)) + j + zlib.compress(alpha.tobytes(), 9)
-        if code == 21 and kind == 'splash':
-            stats['logos'] += 1
-            return cid + jpeg_bytes(logo_splash(w, h))
-        return None
+    if code in (21, 35, 36) and key in LOGO_HASHES:
+        w, h = LOGO_HASHES[key]
+        new = remove_logo(code, body, cid, w, h, stats)
+        if new is not None:
+            return new
     if code == 21:
         im, ch = retint(open_jpeg(body))
         if not ch:

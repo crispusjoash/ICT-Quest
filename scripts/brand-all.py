@@ -1,4 +1,4 @@
-"""Apply the length-preserving pink->ICT Learning colour remap to every course SWF.
+"""Apply the length-preserving pink->purple colour remap to every course SWF.
 
 Reads app/courses (originals, never modified). If app/courses-branded already holds a JPEG-patched copy
 (see patch-brand.py) that copy is the input for that file. Writes changed files to app/courses-branded.

@@ -1,37 +1,70 @@
-# ICT Learning - offline rebrand trial v2
+# ICT Quest — Explore. Learn. Practice.
 
-Private compatibility build of the legacy Flash course set, re-coloured to ICT Learning
-(deep purple `#24113D`, amber `#E8A42B`, cream `#FFF4DE`, no motto, no Fusion logo bitmaps).
-Lessons, quiz questions, ActionScript and navigation are the originals. Copy of the v1 trial; v1 and `E:\FusionICT` were not modified.
+Private compatibility build of the legacy Fusion Universal Flash course set. The original entry chain, lesson
+screens, mind maps, animations, games, quizzes, navigation, timing and ActionScript are kept intact; the only
+in-SWF changes are:
+
+- pink/magenta UI fills, lines, gradients, text and bitmap pixels are moved to a purple hue (269°) with their
+  HSL saturation/lightness preserved;
+- the visible Fusion Universal logo artwork is removed (menu background area cleared to matching white, header
+  logo bitmaps made transparent). The existing white preloader rectangle displays `ICT Quest`.
+
+The wordmark appears only in the original preloader rectangle; no new menu or lesson UI is added to the Flash
+stage. The motto belongs to the outer app and package. Originals in `app/courses` are read-only inputs.
 
 ## Run
 ```
 npm run build:brand     # rebuild app\content from the untouched originals in app\courses (~10 min)
 npm start               # dev run
-npm run package         # portable folder: dist\ICT-Learning-win32-x64\ICT Learning.exe
+npm run package         # portable folder: dist\ICT-Quest-win32-x64\ICT Quest.exe
 ```
-Portable trial: copy `dist\ICT-Learning-win32-x64` anywhere and double-click `ICT Learning.exe`. Nothing is installed.
-Ctrl+R (hidden Course menu, press Alt) restarts at the main menu; F11 full screen. Log: `%APPDATA%\ict-learning\ictl-run.log`.
+Portable trial: copy `dist\ICT-Quest-win32-x64` anywhere and double-click `ICT Quest.exe`. Nothing is installed.
+Ctrl+R (hidden Course menu, press Alt) restarts at the main menu; F11 full screen. Log: `%APPDATA%\ICT Quest\ictl-run.log`.
+
+## Shell (window, scaling, loading, navigation)
+- Frameless window with a custom ICT Quest title bar (minimize / maximize-restore / close, drag to move, double-click
+  to maximize). The 1014x653 course stage sits in a 1046x717 design box; the window's zoom factor scales that box to
+  any window size or screen, letterboxed on a dark backdrop.
+- A branded loading cover is raised whenever a new movie is requested and dropped once asset traffic goes quiet, so
+  blank white/purple frames between movies are never shown. If Ruffle panics, the shell shows the cover and starts a
+  fresh player at the main menu (at most 3 times a minute).
+- Navigation assist: clicks within 24px of the lesson Next/Back arrows are re-aimed at the arrow centre; PageDown /
+  PageUp or Alt+Right / Alt+Left press Next / Back.
 
 ## How it works
 - `src/main.js` serves the course tree over a private `ictl://` scheme (so Flash's absolute `/index.swf` resolves),
   logs every request (404 = missing asset), and cancels any non-local network request.
 - `src/renderer.js` boots the **original entry** `index.swf -> mainMenu.swf -> index_<course>.swf -> <course>/main.swf`.
-  No overlays, no screen switcher: the course's own ActionScript drives everything.
+  The course's own ActionScript drives navigation. When it returns to `/index.swf`, the shell starts a fresh Ruffle
+  player so queued AVM1 events from the previous unit cannot overflow in the next one.
 - Branding pipeline (`scripts/build-brand.ps1`, originals never written):
-  1. `patch-brand.py` - menu background bitmap (header strip + baked Fusion mark) in `mainMenu.swf`.
-  2. `brand-images.py` - Fusion logo bitmaps (matched by hash) replaced by ICT Learning wordmarks; pink pixels in bitmaps re-tinted amber.
-  3. `brand-all.py` + `swfcolor.py` - length-preserving rewrite of pink fill/gradient/line/text colour bytes (exact shape-record parse; refuses any file whose tag stream changes).
-  4. `build-content.js` - `app\content` = originals + branded overlays (hard links; junk/.exe skipped).
+  1. `patch-brand.py` - the original `mainMenu.swf` full-frame background JPEG: pink UI pixels -> purple, and the
+     bottom-left Fusion logo region -> matching white. The heading, border and bottom-strip geometry are untouched.
+  2. `brand-images.py` - Fusion logo bitmaps (matched by payload hash) are removed: transparent alpha for JPEG3,
+     and a centred `ICT Quest` name in the original 196x89 white JPEG2 preloader panel. Pink pixels in remaining
+     bitmaps -> purple under the original hue/saturation gate (skin/photos protected).
+  3. `brand-all.py` + `swfcolor.py` - length-preserving rewrite of pink fill/gradient/line/text colour bytes to the
+     same purple hue (exact shape-record parse; refuses any file whose tag stream changes).
+  4. `build-content.js` - `app\content` = originals + branded overlays (hard links; junk/.exe and the unused
+     pink Fusion icon skipped). Three UTF-16 lesson instructions now say purple buttons/boxes.
+- `build-brand.ps1` and `build-content.js` refuse to delete generated trees unless they resolve to dedicated paths
+  inside this repository, and the build stops if the original source disappears.
 
 ## Tests (scripts/run-steps.ps1 + tests/*.json; shots + logs in test_screenshots/v2)
-See the report in the session for results; summary of what is covered: 5x cold boot, all six menu units, IIE module mind-map,
-lesson Next/Back, MCQ select/submit, Hangman game (correct letters), packaged exe boot + navigation, zero 404 / blocked-network lines.
+The existing runner covers cold boots, all six menu units, IIE module mind map, lesson Next/Back, MCQ
+select/submit, Hangman game (correct/wrong letters), packaged-exe boot + navigation, and checks logs for 404s and
+blocked network requests.
 
 ## Known limitations
-- Pink remains in some animated bitmaps (e.g. red badge art in lesson frames), Color-object/ColorTransform effects set at runtime, and any pink baked into larger photos/backgrounds with low saturation.
-- `DefineMorphShape2`, button colour transforms and AS-set colours are not remapped.
+- Pink remains where a movie sets it at runtime (Color/ColorTransform, ActionScript colours/alpha), in some
+  animated bitmaps, in button colour transforms, and in low-saturation pink pixels inside photos. `DefineMorphShape2`
+  is not remapped.
+- The Fusion logo is erased as artwork; if a course reads the old logo from an external file or AS-created shape it
+  is outside this pass.
 - One lesson text mentions `certificate@fusion-universal.com` (IIE module 5 section 1) - lesson content, left unchanged.
 - Wrong-letter behaviour in Hangman and full-length quizzes/scoring across all 1,700 SWFs are not verified.
-- Original blank-screen: reproduced once (1 of ~10 identical click sequences) on branded content, not reproduced in 4 branded + 4 original reruns; cause not proven.`r`n- Original Flash 9 projector (`index.exe`) on this PC shows only a blank white stage in 5 launches (default, `index.swf`, `mainMenu.swf`, maximized, and from `E:`; E: file count unchanged). It cannot serve as a reference for Hangman behaviour here; the blank is a projector/Windows rendering problem, not missing content. Screenshots in `test_screenshots/flash` show the desktop and are git-ignored.
-- Provenance/licence: no licence or copyright file ships with the app. Private testing only; do not redistribute (see report).
+- Ruffle 0.7.1 crashed with a `capacity overflow` when entering Unit 1.2 after closing Unit 1.1. Restarting the
+  player on return to the main menu passed the same sequence; other transitions still need user testing.
+- The original Flash 9 projector (`index.exe`) on this PC shows only a blank white stage; it cannot serve as a
+  reference for Hangman behaviour here. The blank is a projector/Windows rendering problem, not missing content.
+- Provenance/licence: no licence or copyright file ships with the app. Private testing only; do not redistribute.
