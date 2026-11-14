@@ -12,7 +12,11 @@ app.setName('ICT Quest');
 const ROOT = path.resolve(__dirname, '..');
 const SHELL_DIR = path.resolve(__dirname);
 const RUFFLE_DIR = path.join(ROOT, 'vendor', 'ruffle');
-const CONTENT_DIR = path.resolve(process.env.ICTL_CONTENT || path.join(ROOT, 'app', 'content'));
+// Dev/portable: <root>/app/content. Installed: <install dir>/content, shared by the x64 and ia32 folders
+// (the exe sits in <install dir>/<arch>/).
+const CONTENT_CANDIDATES = [path.join(ROOT, 'app', 'content'), path.resolve(path.dirname(process.execPath), '..', 'content')];
+const CONTENT_DIR = path.resolve(process.env.ICTL_CONTENT
+  || CONTENT_CANDIDATES.find((d) => fs.existsSync(path.join(d, 'index.swf'))) || CONTENT_CANDIDATES[0]);
 const LOG_FILE = process.env.ICTL_LOG || path.join(app.getPath('userData'), 'ictl-run.log');
 let courseWindow;
 let entryLoads = 0;
@@ -106,8 +110,9 @@ ipcMain.on('win:close', (e) => BrowserWindow.fromWebContents(e.sender)?.close())
 ipcMain.on('ictl:log', (_e, msg) => log(`shell ${msg}`));
 
 app.whenReady().then(() => {
-  protocol.handle('ictl', async (request) => {
-    const pathname = new URL(request.url).pathname;
+  // Resolves one ictl:// request to { status, mime, data }; shared by both protocol APIs below.
+  async function serve(requestUrl) {
+    const pathname = new URL(requestUrl).pathname;
     if (courseWindow && !courseWindow.isDestroyed() && !/^\/__(shell|ruffle)\//.test(pathname)) {
       courseWindow.webContents.send('ictl:asset', pathname);
     }
@@ -122,19 +127,30 @@ app.whenReady().then(() => {
         }, 100);
       }
     }
-    const file = resolveRequest(request.url);
-    if (!file) { log(`403 ${request.url}`); return new Response('forbidden', { status: 403 }); }
+    const file = resolveRequest(requestUrl);
+    if (!file) { log(`403 ${requestUrl}`); return { status: 403, mime: 'text/plain', data: Buffer.from('forbidden') }; }
     try {
       const data = await fs.promises.readFile(file);
-      log(`200 ${new URL(request.url).pathname}`);
-      return new Response(data, { headers: {
-        'content-type': MIME[path.extname(file).toLowerCase()] || 'application/octet-stream',
-        'access-control-allow-origin': '*' } });
+      log(`200 ${pathname}`);
+      return { status: 200, mime: MIME[path.extname(file).toLowerCase()] || 'application/octet-stream', data };
     } catch (err) {
-      log(`404 ${new URL(request.url).pathname}`);
-      return new Response('not found', { status: 404 });
+      log(`404 ${pathname}`);
+      return { status: 404, mime: 'text/plain', data: Buffer.from('not found') };
     }
-  });
+  }
+  if (typeof protocol.handle === 'function') {
+    // Electron 25+
+    protocol.handle('ictl', async (request) => {
+      const r = await serve(request.url);
+      return new Response(r.data, { status: r.status, headers: { 'content-type': r.mime, 'access-control-allow-origin': '*' } });
+    });
+  } else {
+    // Electron 22 (the last line that runs on Windows 7/8/8.1)
+    protocol.registerBufferProtocol('ictl', (request, callback) => {
+      serve(request.url).then((r) => callback({ statusCode: r.status, mimeType: r.mime, data: r.data,
+        headers: { 'access-control-allow-origin': '*' } }));
+    });
+  }
 
   // Offline guarantee: nothing but the private scheme (and devtools) may leave the process.
   session.defaultSession.webRequest.onBeforeRequest((details, cb) => {

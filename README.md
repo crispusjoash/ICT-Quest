@@ -21,6 +21,19 @@ npm run package         # portable folder: dist\ICT-Quest-win32-x64\ICT Quest.ex
 Portable trial: copy `dist\ICT-Quest-win32-x64` anywhere and double-click `ICT Quest.exe`. Nothing is installed.
 Ctrl+R (hidden Course menu, press Alt) restarts at the main menu; F11 full screen. Log: `%APPDATA%\ICT Quest\ictl-run.log`.
 
+## Universal installer (Windows 7 SP1 - 11, 32-bit and 64-bit)
+```
+npm run package:universal   # dist\universal: shared content + x64 and ia32 Electron 22.3.27 trees
+npm run installer           # Inno Setup -> release\ICT-Quest-Setup.exe
+```
+Electron 22 is the last release that runs on Windows 7/8/8.1, so the universal build uses it instead of the Electron in
+`node_modules`. `package-universal.js` expects the official `electron-v22.3.27-win32-{x64,ia32}.zip` files and
+`SHASUMS256.txt` in `E:\ICT-Quest\electron22` (override with `ICTL_ELECTRON22_DIR`) and refuses any zip whose SHA-256
+differs. `src/main.js` serves the course through `protocol.handle` on Electron 25+ and `registerBufferProtocol` on 22.
+The installer installs per user by default and puts the 32-bit or 64-bit build in place according to the Windows it runs on.
+Tested here (Windows 10 x64): both the x64 and ia32 builds ran the Next/Back lesson walk-through with no errors, and the
+installer compiled. Not tested: running the installer, Windows 7/8/8.1, or a real 32-bit Windows.
+
 ## Shell (window, scaling, loading, navigation)
 - Frameless window with a custom ICT Quest title bar (minimize / maximize-restore / close, drag to move, double-click
   to maximize). The 1014x653 course stage sits in a 1046x717 design box; the window's zoom factor scales that box to
