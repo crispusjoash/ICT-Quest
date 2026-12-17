@@ -15,10 +15,10 @@ DefaultDirName={autopf}\{#AppName}
 DefaultGroupName={#AppName}
 DisableProgramGroupPage=yes
 OutputDir=..\release
-OutputBaseFilename=ICT-Quest-Setup
+OutputBaseFilename=ICT-Quest-v1-Windows-x86-x64-Setup
 SetupIconFile=..\src\assets\icon.ico
 UninstallDisplayIcon={app}\icon.ico
-Compression=lzma2/max
+Compression=lzma2/fast
 SolidCompression=yes
 WizardStyle=modern
 ; Windows 7 SP1 or later
