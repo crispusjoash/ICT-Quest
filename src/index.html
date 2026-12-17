@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>ICT Quest</title>
   <style>
     :root {
@@ -59,6 +60,11 @@
       background: linear-gradient(90deg, transparent, var(--gold), transparent); animation: slide 1.15s ease-in-out infinite; }
     #cover .msg { margin-top: 14px; font-size: 11px; color: var(--violet-300); min-height: 14px; letter-spacing: .05em; }
     @keyframes slide { from { transform: translateX(-120%); } to { transform: translateX(320%); } }
+    /* The outer player always occupies the complete available window. */
+    #stage-wrap { display:block;position:relative;min-width:0;overflow:hidden; }
+    #stage { width:100%;height:100%;border-radius:0;box-shadow:none; }
+    #player-host > * { width:100%;height:100%; }
+    @media(max-width:600px){#titlebar .tag{display:none}#titlebar{padding-left:8px;gap:6px}#controls button{width:40px}}
   </style>
 </head>
 <body>

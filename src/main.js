@@ -7,6 +7,7 @@
 const { app, BrowserWindow, Menu, ipcMain, protocol, screen, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { withDesktopActivation } = require('./activation/activation-gate.cjs');
 app.setName('ICT Quest');
 
 const ROOT = path.resolve(__dirname, '..');
@@ -29,8 +30,8 @@ function fitZoom(win) {
   if (win.isDestroyed() || win.isMinimized()) return;
   const [w, h] = win.getContentSize();
   if (w < 100 || h < 100) return;
-  const z = Math.min(w / DESIGN_W, h / DESIGN_H);
-  win.webContents.setZoomFactor(Math.max(0.4, Math.min(z, 3)));
+  // Responsive CSS measures the player; keep shell controls at native size.
+  win.webContents.setZoomFactor(1);
 }
 
 const MIME = {
@@ -109,7 +110,7 @@ ipcMain.on('win:toggle-maximize', (e) => {
 ipcMain.on('win:close', (e) => BrowserWindow.fromWebContents(e.sender)?.close());
 ipcMain.on('ictl:log', (_e, msg) => log(`shell ${msg}`));
 
-app.whenReady().then(() => {
+app.whenReady().then(async () => {
   // Resolves one ictl:// request to { status, mime, data }; shared by both protocol APIs below.
   async function serve(requestUrl) {
     const pathname = new URL(requestUrl).pathname;
@@ -160,16 +161,22 @@ app.whenReady().then(() => {
   });
   session.defaultSession.setPermissionRequestHandler((_wc, _perm, cb) => cb(false));
 
-  const win = createWindow();
-  courseWindow = win;
-  if (process.env.ICTL_SMOKE) setTimeout(() => app.quit(), Number(process.env.ICTL_SMOKE));
-  // Test hook: ICTL_DRIVER=<module> receives (win, log) and may drive the UI, then quit the app.
-  if (process.env.ICTL_DRIVER) {
-    win.webContents.once('did-finish-load', () => {
-      Promise.resolve(require(process.env.ICTL_DRIVER)(win, log)).catch((e) => { log(`DRIVER ERROR ${e && e.stack}`); app.exit(2); });
-    });
-  }
-  app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) createWindow(); });
+  await withDesktopActivation({ title: 'ICT Quest v1', qrPrefix: 'ICT1', variant: 'v1' }, () => {
+    const win = createWindow();
+    courseWindow = win;
+    if (process.env.ICTL_SMOKE) setTimeout(() => app.quit(), Number(process.env.ICTL_SMOKE));
+    // Test hook: ICTL_DRIVER=<module> receives (win, log) and may drive the UI, then quit the app.
+    if (process.env.ICTL_DRIVER) {
+      win.webContents.once('did-finish-load', () => {
+        Promise.resolve(require(process.env.ICTL_DRIVER)(win, log)).catch((e) => { log(`DRIVER ERROR ${e && e.stack}`); app.exit(2); });
+      });
+    }
+    app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) courseWindow = createWindow(); });
+  });
+}).catch(error => {
+  log(`Startup failed: ${error.message}`);
+  require('electron').dialog.showErrorBox('ICT Quest could not start', error.message);
+  app.exit(1);
 });
 
 app.on('window-all-closed', () => app.quit());

@@ -56,3 +56,5 @@ if (-not (Test-Path -LiteralPath (Join-Path $content 'index.swf'))) {
     throw 'Generated content is incomplete: app\content\index.swf'
 }
 Write-Host 'Brand/content build complete: app\content'
+
+python (Join-Path $PSScriptRoot 'generate-app-icon.py')

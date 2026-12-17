@@ -80,8 +80,9 @@ let nudgeTimer = null, lastDpr = 0;
 function nudgePlayer() {
   const p = window.ictlPlayer;
   if (!p) return;
-  p.style.width = '1013px';
-  p.style.height = '652px';
+  const bounds = p.getBoundingClientRect();
+  p.style.width = Math.max(1, bounds.width - 1) + 'px';
+  p.style.height = Math.max(1, bounds.height - 1) + 'px';
   setTimeout(() => { p.style.width = ''; p.style.height = ''; }, 120);
 }
 function scheduleNudge() {
@@ -112,7 +113,8 @@ window.addEventListener('DOMContentLoaded', () => {
   window.__ictlAssist = true;
   const stageOrigin = () => {
     const r = window.ictlPlayer.getBoundingClientRect(); // the player element is exactly the 1014x653 stage
-    return { x: r.left, y: r.top };
+    const scale = Math.min(r.width / 1014, r.height / 653);
+    return { x:r.left+(r.width-1014*scale)/2, y:r.top+(r.height-653*scale)/2, scale };
   };
   const canvas = () => window.ictlPlayer && window.ictlPlayer.shadowRoot && window.ictlPlayer.shadowRoot.querySelector('canvas');
   // For script-dispatched events Chromium computes offsetX/Y as clientX / scale - canvasLeft, i.e. it treats clientX
@@ -140,10 +142,10 @@ window.addEventListener('DOMContentLoaded', () => {
     const k = calibrate();
     c.dispatchEvent(rawEvent(type, cx * k.kx, cy * k.ky, extra));
   };
-  const centre = (t) => { const o = stageOrigin(); return { x: o.x + t.x, y: o.y + t.y }; };
+  const centre = (t) => { const o = stageOrigin(); return { x: o.x + t.x * o.scale, y: o.y + t.y * o.scale }; };
   const hit = (ev) => {
     const o = stageOrigin();
-    return TARGETS.find((t) => Math.abs(ev.clientX - (o.x + t.x)) <= t.rx && Math.abs(ev.clientY - (o.y + t.y)) <= t.ry);
+    return TARGETS.find((t) => Math.abs(ev.clientX - (o.x + t.x*o.scale)) <= Math.max(12,t.rx*o.scale) && Math.abs(ev.clientY - (o.y + t.y*o.scale)) <= Math.max(12,t.ry*o.scale));
   };
   const press = (t) => {
     const c = centre(t);

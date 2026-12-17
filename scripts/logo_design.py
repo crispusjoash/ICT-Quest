@@ -68,13 +68,13 @@ def logo(w, h, S=8):
     # emblem: compass ring with quest star, left
     cx, cy, r = 30 * S, 36 * S, 14 * S
     d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=gold, width=int(S * 1.4))
-    d.ellipse((cx - r + 3 * S, cy - r + 3 * S, cx + r - 3 * S, cy + r - 3 * S), outline=(150, 105, 220), width=int(S * 0.6))
+    d.ellipse((cx - r + 3 * S, cy - r + 3 * S, cx + r - 3 * S, cy + r - 3 * S), outline=(147, 197, 253), width=int(S * 0.6))
     for i in range(12):
         a = math.pi / 6 * i
         r0, r1 = r + 0.6 * S, r + (2.4 * S if i % 3 == 0 else 1.5 * S)
         d.line((cx + r0 * math.cos(a), cy + r0 * math.sin(a), cx + r1 * math.cos(a), cy + r1 * math.sin(a)), fill=gold, width=int(S * 0.8))
     star(d, cx, cy, r * 0.82, gold2)
-    d.ellipse((cx - S, cy - S, cx + S, cy + S), fill=(58, 20, 104))
+    d.ellipse((cx - S, cy - S, cx + S, cy + S), fill=(23, 37, 84))
 
     # wordmark: ICT (heavy white) + QUEST (gold, tracked)
     f_ict = font('bold', 27 * S)
@@ -106,7 +106,7 @@ def emblem(size=256, S=3):
     tp = tile.load()
     for y in range(N):
         t = y / (N - 1)
-        c = tuple(int(a + (b - a) * t) for a, b in zip((74, 28, 130), (28, 10, 58)))
+        c = tuple(int(a + (b - a) * t) for a, b in zip((37, 99, 235), (23, 37, 84)))
         for x in range(N):
             tp[x, y] = c
     mask = Image.new('L', (N, N), 0)
@@ -116,11 +116,11 @@ def emblem(size=256, S=3):
     cx = cy = N / 2
     r = N * 0.34
     d.ellipse((cx - r, cy - r, cx + r, cy + r), outline=gold, width=int(N * 0.028))
-    d.ellipse((cx - r * 0.78, cy - r * 0.78, cx + r * 0.78, cy + r * 0.78), outline=(150, 105, 220), width=int(N * 0.012))
+    d.ellipse((cx - r * 0.78, cy - r * 0.78, cx + r * 0.78, cy + r * 0.78), outline=(147, 197, 253), width=int(N * 0.012))
     for i in range(12):
         a = math.pi / 6 * i
         r1 = r + N * (0.05 if i % 3 == 0 else 0.03)
         d.line((cx + (r + N * 0.01) * math.cos(a), cy + (r + N * 0.01) * math.sin(a), cx + r1 * math.cos(a), cy + r1 * math.sin(a)), fill=gold, width=int(N * 0.014))
     star(d, cx, cy, r * 0.84, gold2)
-    d.ellipse((cx - N * 0.02, cy - N * 0.02, cx + N * 0.02, cy + N * 0.02), fill=(58, 20, 104))
+    d.ellipse((cx - N * 0.02, cy - N * 0.02, cx + N * 0.02, cy + N * 0.02), fill=(23, 37, 84))
     return im.resize((size, size), Image.Resampling.LANCZOS)

@@ -3,7 +3,7 @@
 ; Build: ISCC.exe scripts\installer.iss   ->  release\ICT-Quest-Setup.exe
 ; The 32-bit build installs on 32-bit Windows, the 64-bit build on 64-bit Windows. Course content is shared.
 
-#define AppName "ICT Quest"
+#define AppName "ICT Quest v1"
 #define AppVersion "0.3.0"
 
 [Setup]

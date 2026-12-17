@@ -11,9 +11,10 @@ const { execFileSync } = require('child_process');
 
 const VERSION = '22.3.27';
 const root = path.join(__dirname, '..');
-const zipDir = process.env.ICTL_ELECTRON22_DIR || 'E:\\ICT-Quest\\electron22';
+const zipDir = process.env.ICTL_ELECTRON22_DIR || path.join(__dirname, '..', 'vendor', 'electron22');
 const out = path.join(root, 'dist', 'universal');
 const content = path.join(root, 'app', 'content');
+const verifier = path.join(process.env.LOCALAPPDATA, 'JifunzeHubJSS-Owner', 'ICTQuestV1-manual-verifier.bin');
 
 function sha256(file) {
   const h = crypto.createHash('sha256');
@@ -28,6 +29,7 @@ function guard(target) {
 }
 
 if (!fs.existsSync(path.join(content, 'index.swf'))) throw new Error('app/content missing - run scripts/build-brand.ps1');
+if (!fs.existsSync(verifier) || fs.statSync(verifier).size !== 32) throw new Error('Prepare the ICT Quest v1 verifier before packaging.');
 guard(out);
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
@@ -43,14 +45,14 @@ for (const arch of ['x64', 'ia32']) {
 
   const dir = path.join(out, arch);
   fs.mkdirSync(dir, { recursive: true });
-  execFileSync('powershell', ['-NoProfile', '-Command',
-    `Expand-Archive -LiteralPath '${zip}' -DestinationPath '${dir}' -Force`], { stdio: 'inherit' });
+  execFileSync('tar.exe', ['-xf', zip, '-C', dir], { stdio: 'inherit' });
   fs.renameSync(path.join(dir, 'electron.exe'), path.join(dir, 'ICT Quest.exe'));
   fs.rmSync(path.join(dir, 'resources', 'default_app.asar'), { force: true });
 
   const app = path.join(dir, 'resources', 'app');
   fs.mkdirSync(path.join(app, 'vendor'), { recursive: true });
   fs.cpSync(path.join(root, 'src'), path.join(app, 'src'), { recursive: true });
+  fs.copyFileSync(verifier, path.join(app, 'src', 'activation', 'manual-verifier.bin'));
   fs.cpSync(path.join(root, 'vendor', 'ruffle'), path.join(app, 'vendor', 'ruffle'), { recursive: true, filter: (s) => !s.endsWith('.map') });
   fs.writeFileSync(path.join(app, 'package.json'), JSON.stringify({ name: 'ict-quest', productName: 'ICT Quest', version: '0.3.0', main: 'src/main.js' }, null, 2));
   console.log(`${arch}: ${path.join(dir, 'ICT Quest.exe')}`);
